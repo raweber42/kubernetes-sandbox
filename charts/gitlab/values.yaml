@@ -1,6 +1,8 @@
 global:
   hosts:
     domain: localhost
+    gitlab:
+      name: gitlab.localhost
     https: false
   edition: ce
   minio:
@@ -8,7 +10,7 @@ global:
   gitaly:
     enabled: true
   ingress:
-    provider: trafik
+    provider: traefik
     class: traefik
     configureCertmanager: false
 certmanager-issuer:

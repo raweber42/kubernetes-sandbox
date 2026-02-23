@@ -3,7 +3,7 @@ set -e
 
 # Default values for flags
 ARGO_ENABLED=false
-CROSSPLANE_ENABLED=true
+CROSSPLANE_ENABLED=false
 GITLAB_ENABLED=false
 VAULT_ENABLED=false
 HARBOR_ENABLED=false
@@ -141,10 +141,11 @@ if [ "${GITLAB_ENABLED}" == "true" ]; then
     echo "Installing GitLab with helm..."
     helm repo add gitlab https://charts.gitlab.io # TODO: Check if already exists
     helm repo update
-    helm install gitlab gitlab/gitlab \
+    helm install gitlab \
     --namespace gitlab \
     --create-namespace \
-    -f charts/gitlab/values.yaml
+    -f charts/gitlab/values.yaml \
+    gitlab/gitlab 
 
     # Wait for GitLab pods to become available
     echo "Waiting for GitLab pods to become available..."

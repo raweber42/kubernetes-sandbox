@@ -10,9 +10,31 @@ spec:
       name: group-one
     scopes:
       - "read_repository"
-    expiresAt: "2026-04-01T00:00:00Z"
+    expiresAt: "2026-10-01T00:00:00Z" # TODO: Should set default value if not specified, from next version of the provider: https://github.com/crossplane-contrib/provider-gitlab/issues/162
   providerConfigRef:
     name: provider-gitlab-config
   writeConnectionSecretToRef:
     name: gitlab-example-access-token
     namespace: crossplane-system
+---
+apiVersion: groups.gitlab.crossplane.io/v1alpha1
+kind: AccessToken
+metadata:
+  name: example-access-token-duplicate
+spec:
+  forProvider:
+    name: "my-token"
+    accessLevel: 20
+    groupIdRef:
+      name: group-one
+    scopes:
+      - "read_repository"
+    expiresAt: "2026-10-01T00:00:00Z" # TODO: Should set default value if not specified, from next version of the provider: https://github.com/crossplane-contrib/provider-gitlab/issues/162
+  providerConfigRef:
+    name: provider-gitlab-config
+  writeConnectionSecretToRef:
+    name: gitlab-example-access-token-duplicate
+    namespace: crossplane-system
+
+# NEW TOKEN VIA UI rotated: glpat-9aN2e1UnEBjQVqamp_SJfW86MQp1OjIH.01.0w17tfq0x
+# TODO: Check if secret got updated automatically
