@@ -1,0 +1,49 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: gitlab-token-cleaner
+  namespace: crossplane-system
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: gitlab-token-cleaner-role
+rules:
+- apiGroups: ["groups.gitlab.crossplane.io"]
+  resources: ["accesstokens"]
+  verbs: ["delete", "list", "get", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: gitlab-token-cleaner-binding
+subjects:
+- kind: ServiceAccount
+  name: gitlab-token-cleaner
+  namespace: crossplane-system
+roleRef:
+  kind: ClusterRole
+  name: gitlab-token-cleaner-role
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: gitlab-token-cleaner
+  namespace: crossplane-system
+spec:
+  schedule: "* * * * *"
+
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          serviceAccountName: gitlab-token-cleaner
+          containers:
+          - name: kubectl
+            image: oci.cistec.io/docker/alpine/kubectl:1.33.4
+            command:
+            - "/bin/sh"
+            - "-c"
+            - "kubectl delete accesstokens.groups.gitlab.crossplane.io --all"
+          restartPolicy: OnFailure

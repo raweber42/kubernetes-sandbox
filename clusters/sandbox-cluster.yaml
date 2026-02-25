@@ -20,7 +20,7 @@ token: superSecretToken
 #       - server:0
 #       - agent:*
 ports:
-  - port: 8080:80 # for http
+  - port: 80:80 # for http
     nodeFilters:
       - loadbalancer
   - port: 8443:443 # for https

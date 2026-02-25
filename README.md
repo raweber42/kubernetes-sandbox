@@ -71,6 +71,12 @@ Access the dashboards in your browser:
 - 🔐 **Vault:** [http://vault.local:8080](http://vault.local:8080)
 - 🛠️ **Crossplane:** [http://crossplane.local:8080](http://crossplane.local:8080)
 
+## Gitlab
+To create a providerconfig you need a secret with a PAT (Personal Access Token) with `api` scope. Best for this is to use:
+
+```
+kubectl create secret generic gitlab-credentials -n crossplane-system --from-literal=token="YOUR_TOKEN"
+```
 
 ## 🧹 Teardown
 To remove the k3s environment and clean up resources, run:
@@ -100,6 +106,17 @@ This script deletes the k3s cluster and all associated resources. Don't forget t
 
 * **Helm or k3d Not Found:**
     * The setup script installs missing tools automatically. Verify your `PATH` settings if issues persist.
+
+for getting the kubeconfig: https://k3d.io/v5.3.0/usage/kubeconfig/
+
+Create a new kubeconfig file after cluster creation:
+```
+k3d kubeconfig write kubernetes-sandbox
+```
+Set the context:
+```
+export KUBECONFIG=$(k3d kubeconfig write mycluster)
+```
 
 ## 🤝 Contributing
 Feel free to fork this repository and contribute improvements or additional app deployments. Pull requests are welcome!
